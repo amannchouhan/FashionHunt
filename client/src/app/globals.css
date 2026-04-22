@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors - Preserving the "Midnight Luxury" palette */
+  --color-matte-black: #0D0D0D;
+  --color-stark-white: #FFFFFF;
+  --color-neon-purple: #BF40FF;
+  --color-soft-gold: #C5A059;
+  --color-glass-fill: rgba(13, 13, 13, 0.4);
+  --color-glass-stroke: rgba(255, 255, 255, 0.05);
+  
+  --color-background: #0D0D0D;
+  --color-on-background: #E5E2E1;
+  --color-surface-container-low: #1C1B1B;
+  --color-surface-container-lowest: #0E0E0E;
+  --color-surface-variant: #353434;
+  --color-on-surface-variant: #C4C7C7;
+
+  /* Spacing - Increased for more "breathing room" */
+  --spacing-gutter: 32px;
+  --spacing-studio-sidebar: 400px;
+  --spacing-section-padding: 160px;
+  --spacing-container-max: 1440px;
+
+  /* Typography - Fashion oriented scaling */
+  --font-display: "Noto Serif", serif;
+  --font-body: "Manrope", sans-serif;
+  --font-caps: "Space Grotesk", sans-serif;
+}
+
+:root {
+  --background: #0D0D0D;
+  --foreground: #E5E2E1;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  @apply antialiased selection:bg-neon-purple selection:text-stark-white;
+}
+
+/* Reduced typography scale for sophistication */
+h1, .font-display { font-family: var(--font-display); font-weight: 300; }
+h2, h3, h4 { font-family: var(--font-display); font-weight: 300; }
+.font-caps { font-family: var(--font-caps); font-weight: 400; }
+
+/* Custom Utilities for Premium Look - Minimal borders */
+@utility glass-panel {
+  background-color: var(--color-glass-fill);
+  backdrop-filter: blur(40px);
+  /* Removed strong borders */
+  border-bottom: 1px solid var(--color-glass-stroke);
+}
+
+@utility text-glow-gold {
+  text-shadow: 0 0 30px rgba(197, 160, 89, 0.2);
+}
+
+@utility box-glow-purple {
+  box-shadow: 0 0 60px rgba(191, 64, 255, 0.1);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom Letter Spacing for Modern Luxury */
+.tracking-fashion {
+  letter-spacing: 0.8em;
+}
+
+.tracking-sub {
+  letter-spacing: 0.4em;
+}
